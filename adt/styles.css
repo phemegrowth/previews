@@ -963,3 +963,6 @@ a.ride-card { color: var(--on-dark); text-decoration: none; }
   .reasons-media { display: none; }
 }
 @media (min-width: 901px) { .reasons-list { gap: 16vh; } }
+/* dashboard badges stay pills when the label wraps (Davide 28 Nov) */
+.dash-row { align-items: center; }
+.dash-ok, .dash-due { flex: none; align-self: center; white-space: nowrap; line-height: 1; padding: 6px 10px; }
