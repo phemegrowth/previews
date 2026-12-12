@@ -27,8 +27,9 @@
   --r:18px; --max:1180px; --ease:cubic-bezier(.2,.7,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-family:var(--sans);color:var(--ink);background:var(--paper);line-height:1.7;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:clip}
+main>section,.marquee{overflow-x:clip}
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 svg{stroke-linejoin:round;stroke-linecap:round}
@@ -133,7 +134,7 @@ header.hide{transform:translateY(-100%)}
 .slider-ctrl{display:flex;gap:10px}
 .slider-ctrl button{width:52px;height:52px;border-radius:50%;border:1px solid rgba(230,207,151,.5);background:transparent;color:var(--gold-2);font-size:22px;cursor:pointer;transition:.2s}
 .slider-ctrl button:hover{background:var(--gold);color:var(--wine-3)}
-.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 24px;scrollbar-width:none;margin:0 calc(50% - 50vw);padding-inline:max(24px,calc(50vw - var(--max)/2 + 24px));transform:translateX(var(--tx,0))}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 24px;scrollbar-width:none;margin:0 calc(50% - 50vw);padding-inline:max(24px,calc(50vw - var(--max)/2 + 24px))}
 .track::-webkit-scrollbar{display:none}
 .card{flex:0 0 min(360px,78vw);scroll-snap-align:start;border-radius:var(--r);overflow:hidden;background:#1c0409;border:1px solid rgba(201,164,92,.25);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);cursor:zoom-in;transition:transform .5s var(--ease),border-color .3s,opacity .8s var(--ease)}
 .card:hover{border-color:var(--gold)}
@@ -685,7 +686,6 @@ function onScroll(){
   $('#proc').style.setProperty('--p',prog01($('#proc'),1,.55));
   const q=$('#quote'),pq=prog01(q,.9,.25);qWords.forEach((w,i)=>w.classList.toggle('on',pq*qWords.length>i));
   q.querySelector('.laurel').style.setProperty('--rot',((pq-.5)*30).toFixed(1)+'deg');
-  const r=$('#results').getBoundingClientRect();$('#track').style.setProperty('--tx',((r.top/h)*(lang==='he'?-60:60)).toFixed(1)+'px');
 }
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
 addEventListener('resize',onScroll);
