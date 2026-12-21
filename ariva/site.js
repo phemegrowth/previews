@@ -307,3 +307,11 @@ document.getElementById('chatClose').onclick = () => { chat.hidden = true; docum
 /* hide the sticky bar while the application is on screen */
 const sticky = document.querySelector('.sticky');
 new IntersectionObserver(es => es.forEach(e => sticky.classList.toggle('off', e.isIntersecting)), { threshold: .15 }).observe(document.getElementById('interest'));
+
+/* gallery lightbox */
+(() => {
+  const lb = document.getElementById('lb'); if (!lb) return;
+  document.querySelectorAll('.ggrid button').forEach(b => b.addEventListener('click', () => { lb.querySelector('img').src = b.dataset.full; lb.hidden = false; }));
+  lb.addEventListener('click', () => { lb.hidden = true; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') lb.hidden = true; });
+})();
