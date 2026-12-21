@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ariva · Owner intake board</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#f6f1e7;--sand:#ece3d2;--ink:#1e1b17;--mute:#6b6358;--gold:#a8834f;--gold-d:#8a6a3c;--line:#d9cdb8;--red:#b5523b;--green:#5f7a55}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-variant-numeric:lining-nums;background:var(--ivory);color:var(--ink);font:300 14px/1.5 "Jost",system-ui,sans-serif;min-height:100vh}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 24px;background:var(--ink);color:var(--ivory)}
+.brand{font:500 19px/1 "Cormorant Garamond",serif;letter-spacing:.3em}
+.brand span{color:#d7b47f}
+header small{display:block;font:300 12px/1.4 "Jost";letter-spacing:.04em;color:#b9ad9a;margin-top:4px}
+header .tools{display:flex;gap:10px}
+header button,header a{background:none;border:1px solid #5c554b;color:var(--ivory);padding:8px 14px;font:400 12px "Jost";letter-spacing:.08em;cursor:pointer}
+header button:hover,header a:hover{border-color:#d7b47f}
+.kpis{display:grid;grid-template-columns:repeat(7,1fr);gap:0;background:#fffdf8;border-bottom:1px solid var(--line)}
+.kpi{background:#fffdf8;padding:14px 18px;box-shadow:1px 0 var(--line),0 1px var(--line)}
+.kpi label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.kpi strong{display:block;font:500 28px/1.1 "Cormorant Garamond",serif;margin-top:4px}
+.kpi span{font-size:12px;color:var(--mute)}
+.kpi .ok{color:var(--green)}.kpi .low{color:var(--red)}
+.board{display:grid;grid-template-columns:repeat(6,minmax(205px,1fr));gap:14px;padding:18px 24px 40px;overflow-x:auto}
+.col{background:var(--sand);display:flex;flex-direction:column;min-height:60vh}
+.col h2{font:500 19px/1.15 "Cormorant Garamond",serif;padding:14px 14px 2px}
+.col .meta{font-size:12px;color:var(--mute);padding:0 14px 10px;border-bottom:1px solid var(--line)}
+.col.nurture{background:#e6e3dc}
+.cards{padding:10px;display:flex;flex-direction:column;gap:10px}
+.card{background:#fffdf8;border:1px solid var(--line);padding:12px;position:relative}
+.card.fresh{animation:pop .5s ease-out;border-color:var(--gold);box-shadow:0 0 0 2px rgba(168,131,79,.25)}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}}
+.card h3{font:500 17px/1.2 "Jost";display:flex;align-items:center;gap:7px}
+.card .row{font-size:12.5px;color:var(--mute)}
+.tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:10px;background:var(--sand);color:var(--mute);margin-top:6px}
+.sla{font-size:12px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:flex;justify-content:space-between}
+.sla.late b{color:var(--red)}.sla b{font-weight:500;color:var(--green)}
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.acts button{border:1px solid var(--gold);background:none;color:var(--gold-d);padding:5px 9px;font:400 12px "Jost";cursor:pointer}
+.acts button:hover{background:var(--gold);color:#fff}
+.acts button.alt{border-color:var(--line);color:var(--mute)}
+.acts button.alt:hover{background:var(--mute);border-color:var(--mute);color:#fff}
+.owner{color:var(--gold-d);font:600 13px "Jost";letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
+.sample{position:absolute;top:10px;right:10px;font-size:10px;color:#a39a8c;letter-spacing:.08em;text-transform:uppercase}
+.toast{position:fixed;right:20px;bottom:20px;max-width:380px;background:var(--ink);color:var(--ivory);padding:14px 16px;font-size:13px;line-height:1.5;box-shadow:0 20px 40px -15px rgba(0,0,0,.5);transform:translateY(30px);opacity:0;pointer-events:none;transition:transform .35s,opacity .35s;z-index:9;white-space:pre-line}
+.toast.on{transform:none;opacity:1}
+.toast b{color:#d7b47f;font-weight:500;display:block;margin-bottom:4px;letter-spacing:.06em}
+.fit{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;font-size:12px}
+.fit b{font-weight:500;padding:2px 8px;border-radius:10px}
+.fit.strong b{background:#e3ead9;color:#4c6a40}.fit.review b{background:#f3e6cf;color:#8a6a3c}.fit.out b{background:#f1ddd6;color:#a2452f}
+details.ans{font-size:12px;color:var(--mute);margin-top:6px}
+details.ans summary{cursor:pointer;color:var(--gold-d)}
+details.ans dl{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;margin-top:6px}
+details.ans dt{color:#a39a8c}details.ans dd{color:var(--ink)}
+.auto{font-size:12px;color:#a2452f;margin-top:6px}
+.rule{font-size:12px;color:var(--mute);margin-top:8px}
+.rule li{margin-left:16px}
+@media (max-width:1300px){.kpis{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+  <div><div class="brand">ARIVA <span>·</span> OWNER INTAKE</div><small>Sales team board · every lead, every step, every deadline</small></div>
+  <div class="tools"><a href="index.html" target="_blank">Open website</a><button id="reset">Reset sample data</button></div>
+</header>
+<section class="kpis" id="kpis"></section>
+<main class="board" id="board"></main>
+<div class="toast" id="toast"></div>
+
+<script src="leads.js?v=2"></script>
+<script>
+const H = 3600e3;
+const COLS = [
+  { k: 1, t: '1 · Interest received', who: 'Website / chatbot', sla: 48, slaTxt: 'Fit decision within 48 h' },
+  { k: 2, t: '2 · Fit review', who: 'Sales team', sla: 48, slaTxt: 'Decision within 48 h of interest', from: 'created' },
+  { k: 3, t: '3 · Concierge profiling', who: 'Family Concierge', sla: 72, slaTxt: 'Call within 72 h of passing' },
+  { k: 4, t: '4 · Deposit + residence', who: 'Finance + sales', sla: 24, slaTxt: 'Same day once approved' },
+  { k: 5, t: '5 · SPA + 20%', who: 'Legal + Sales Director', sla: 14 * 24, slaTxt: 'Signed within 14 days' },
+  { k: 'nurture', t: 'Nurture · future intake', who: 'Newsletter', slaTxt: 'Re-contact in 6 months' },
+];
+const TEMP = { hot: ['🔥', 'Hot'], warm: ['🟠', 'Warm'], cool: ['🟡', 'Cool'], cold: ['🔵', 'Cold'], new: ['', 'New'] };
+const TARGET = [60, 70, 50, 85];
+const first = l => l.name.split(' ')[0];
+const MSG = {
+  3: l => `Great news, ${first(l)}: your profile has passed our fit review. Step 3 is next: your Family Concierge will call you for 15–20 minutes. What's the best way to reach you?`,
+  4: l => `Thank you, ${first(l)}. Your profile is now confirmed. Step 4: qualify with a $5,000 refundable deposit and choose your residence. Shall I send the payment details?`,
+  5: l => `Deposit received, ${first(l)}. Step 5: your Residence Advisor will prepare your SPA and arrange the 20% first payment. Welcome to Ariva.`,
+  nurture: l => `Thank you for your interest in Ariva Living, ${first(l)}. Our team feels the timing or fit isn't right for the current owner intake. We'll keep your details on file and reach out when a future intake opens.`,
+};
+let seen = new Set(Leads.all().map(l => l.id));
+
+function hrs(ms) { const h = Math.abs(ms) / H; return h >= 48 ? Math.round(h / 24) + ' d' : Math.max(1, Math.round(h)) + ' h'; }
+function slaFor(l, col) {
+  if (!col.sla || l.owner) return '';
+  const start = col.from === 'created' || col.k === 1 ? l.created : l.stageAt;
+  const left = start + col.sla * H - Date.now();
+  return `<div class="sla ${left < 0 ? 'late' : ''}"><span>${col.slaTxt}</span><b>${left < 0 ? hrs(left) + ' late' : hrs(left) + ' left'}</b></div>`;
+}
+function actions(l) {
+  if (l.owner) return '<div class="owner">✓ Ariva owner</div>';
+  const b = (label, fn, alt) => `<button class="${alt ? 'alt' : ''}" onclick="${fn}">${label}</button>`;
+  switch (l.stage) {
+    case 1: return b('Start review →', `move('${l.id}',2)`);
+    case 2: return b('Pass ✓', `move('${l.id}',3,'hot')`) + b('Screen out', `move('${l.id}','nurture','cool')`, 1);
+    case 3: return b('Profile confirmed →', `move('${l.id}',4)`) + b('Needs follow-up', `temp('${l.id}','warm')`, 1);
+    case 4: return b('Deposit received →', `move('${l.id}',5)`) + b('Not ready', `temp('${l.id}','warm')`, 1);
+    case 5: return b('SPA signed + 20% paid ✓', `owner('${l.id}')`);
+    case 'nurture': return `<ul class="rule"><li>Personal message sent</li><li>Invited to re-apply</li><li>Asked for one referral</li></ul>` + b('Re-open', `move('${l.id}',2)`, 1);
+  }
+}
+function card(l, col) {
+  const [ico, name] = TEMP[l.temp] || TEMP.new;
+  const fresh = !seen.has(l.id);
+  return `<div class="card ${fresh ? 'fresh' : ''}">
+    ${l.sample ? '<span class="sample">sample</span>' : ''}
+    <h3>${ico ? ico + ' ' : ''}${esc(l.name)}</h3>
+    <div class="row">${esc(l.country)} · ${esc(l.intent)}</div>
+    <div class="row">${esc(l.source)}${l.contact ? ' · ' + esc(l.contact) : ''}</div>
+    <span class="tag">${name}</span>
+    ${fitHtml(l)}
+    ${slaFor(l, col)}
+    <div class="acts">${actions(l)}</div></div>`;
+}
+const VERDICT = { strong: 'Strong fit', review: 'Needs review', out: 'Not a fit' };
+const SHORT = { role: 'Role', family: 'Family', summer: 'Summers', funds: '20% ready', timing: 'Timing', value: 'Brings' };
+function fitHtml(l) {
+  if (!l.verdict) return '';
+  const ans = l.fit ? Leads.QUESTIONS.map(q => `<dt>${SHORT[q.k]}</dt><dd>${esc(l.fit[q.k] || '–')}</dd>`).join('') : '';
+  return `<div class="fit ${l.verdict}"><b>${VERDICT[l.verdict]}</b><span>${l.score}/${Leads.MAX}</span></div>` +
+    (l.auto ? `<div class="auto">Auto-screened by chatbot: ${esc(l.auto)}</div>` : '') +
+    (ans ? `<details class="ans"><summary>Screening answers</summary><dl>${ans}</dl></details>` : '');
+}
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function render() {
+  const leads = Leads.all();
+  document.getElementById('board').innerHTML = COLS.map(c => {
+    const list = leads.filter(l => l.stage === c.k).sort((a, b) => (b.score ?? -1) - (a.score ?? -1));
+    return `<section class="col ${c.k === 'nurture' ? 'nurture' : ''}"><h2>${c.t}</h2>
+      <div class="meta">${list.length} · ${c.who}</div>
+      <div class="cards">${list.map(l => card(l, c)).join('')}</div></section>`;
+  }).join('');
+  leads.forEach(l => seen.add(l.id));
+  // funnel: how many leads reached each step
+  const reach = n => leads.filter(l => (l.stage === 'nurture' ? (l.auto ? 1 : 2) : l.stage) >= n).length;
+  const r = [1, 2, 3, 4, 5].map(reach), owners = leads.filter(l => l.owner).length;
+  const pct = (a, b) => b ? Math.round(a / b * 100) : 0;
+  const k = [];
+  for (let i = 0; i < 4; i++) {
+    const p = pct(r[i + 1], r[i]);
+    k.push(`<div class="kpi"><label>Step ${i + 1} → ${i + 2}</label><strong class="${p >= TARGET[i] ? 'ok' : 'low'}">${p}%</strong><span>target ${TARGET[i]}% · ${r[i + 1]} of ${r[i]}</span></div>`);
+  }
+  const all = pct(r[4], r[0]);
+  k.push(`<div class="kpi"><label>Overall 1 → 5</label><strong class="${all >= 18 ? 'ok' : 'low'}">${all}%</strong><span>target 18%</span></div>`);
+  const late = leads.filter(l => { const c = COLS.find(c => c.k === l.stage); if (!c || !c.sla || l.owner) return false; const s = c.from === 'created' || c.k === 1 ? l.created : l.stageAt; return s + c.sla * H < Date.now(); }).length;
+  k.push(`<div class="kpi"><label>Owners · overdue</label><strong>${owners} · <span class="${late ? 'low' : 'ok'}" style="font:inherit">${late}</span></strong><span>leads past their deadline</span></div>`);
+  const auto = leads.filter(l => l.auto).length;
+  k.splice(0, 0, `<div class="kpi"><label>Screened by chatbot</label><strong>${auto} of ${leads.length}</strong><span>no-fits the team never had to call</span></div>`);
+  document.getElementById('kpis').innerHTML = k.join('');
+}
+function toast(title, text) {
+  const t = document.getElementById('toast'); t.innerHTML = `<b>${title}</b>${esc(text)}`; t.classList.add('on');
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), 6000);
+}
+function move(id, stage, tmp) {
+  const l = Leads.update(id, tmp ? { stage, temp: tmp } : { stage }, 'Moved to ' + stage);
+  render();
+  if (MSG[stage]) toast('WhatsApp sent to ' + first(l) + (stage === 'nurture' ? ' · tagged nurture_future_intake' : ''), MSG[stage](l));
+}
+function temp(id, t) { Leads.update(id, { temp: t }); render(); }
+function owner(id) { const l = Leads.update(id, { owner: true, temp: 'hot' }, 'Owner'); render(); toast('New Ariva owner', `${l.name} signed the SPA and paid 20%. Concierge starts planning the first summer.`); }
+
+document.getElementById('reset').onclick = () => { Leads.reset(); seen = new Set(Leads.all().map(l => l.id)); render(); };
+window.addEventListener('storage', render);   // new lead from the website appears live
+setInterval(render, 60e3);
+Leads.seed(); seen = new Set(Leads.all().map(l => l.id)); render();
+</script>
+</body>
+</html>
