@@ -1,5 +1,19 @@
+/* ---------- hero slideshow: the renders, one every 3 s ---------- */
+const slides = [...document.querySelectorAll('#slides img')], dots = document.getElementById('dots');
+let cur = 0, timer;
+slides.forEach((_, i) => { const d = document.createElement('button'); d.setAttribute('aria-label', 'Image ' + (i + 1)); d.onclick = () => { show(i); restartTimer(); }; dots.appendChild(d); });
+function show(i) {
+  slides[cur].classList.remove('on'); dots.children[cur].classList.remove('on');
+  cur = i; slides[cur].loading = 'eager'; slides[cur].classList.add('on'); dots.children[cur].classList.add('on');
+  slides[(cur + 1) % slides.length].loading = 'eager';   // preload the next one
+}
+function restartTimer() { clearInterval(timer); timer = setInterval(() => show((cur + 1) % slides.length), 3000); }
+dots.children[0].classList.add('on'); slides[1].loading = 'eager';
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) restartTimer();
+
 /* ---------- film sound ---------- */
 const film = document.getElementById('film'), soundBtn = document.getElementById('sound');
+new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? film.play().catch(() => {}) : film.pause()), { threshold: .4 }).observe(film);
 soundBtn.onclick = () => {
   film.muted = !film.muted;
   if (!film.muted) { film.currentTime = 0; film.play(); }
@@ -10,23 +24,70 @@ soundBtn.onclick = () => {
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .2 });
 document.querySelectorAll('.step').forEach(s => io.observe(s));
 
-/* ---------- Step 1 form ---------- */
-const form = document.getElementById('form');
-document.getElementById('fitq').innerHTML = Leads.QUESTIONS.map(q => `<fieldset><legend>${q.q}</legend><div class="choices">` +
-  q.o.map(([label]) => `<label><input type="radio" name="${q.k}" value="${label.replace(/"/g, '&quot;')}"> ${label}</label>`).join('') + '</div></fieldset>').join('');
-form.onsubmit = e => {
-  e.preventDefault();
-  const d = Object.fromEntries(new FormData(form));
-  const keys = ['name', 'contact', 'country', 'intent', ...Leads.QUESTIONS.map(q => q.k)];
-  const ok = keys.every(k => (d[k] || '').trim());
-  document.getElementById('err').hidden = ok;
-  if (!ok) return;
-  const fit = Object.fromEntries(Leads.QUESTIONS.map(q => [q.k, d[q.k]]));
-  const r = Leads.addScreened({ name: d.name.trim(), contact: d.contact.trim(), country: d.country.trim(), intent: d.intent, fit, source: 'Website form' });
-  form.hidden = true;
-  document.querySelectorAll('.tname').forEach(e => e.textContent = d.name.trim().split(' ')[0]);
+/* ---------- Application: one question at a time, live completion + fit ---------- */
+const STEPS = [
+  { k: 'intent', q: 'First, who is this for?', o: [['My family'], ['Investment'], ['Both']] },
+  ...Leads.QUESTIONS,
+  { k: 'name', q: "Great. What's your full name?", input: 'Full name', ac: 'name' },
+  { k: 'contact', q: 'Where should we send our reply?', input: 'Email or WhatsApp number', ac: 'email' },
+  { k: 'country', q: 'Last one. Your country of residence?', input: 'Country', ac: 'country-name' },
+];
+const qcard = document.getElementById('qcard'), qback = document.getElementById('qback');
+let qi = -1, qa = {};
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+function fitNow() {   // live fit from the screening answers given so far
+  let pts = 0, n = 0, out = false;
+  for (const q of Leads.QUESTIONS) { const o = q.o.find(o => o[0] === qa[q.k]); if (!o) continue; n++; if (o[1] === 'x') out = true; else pts += o[1]; }
+  return n ? { pct: out ? 0 : Math.round(pts / (n * 3) * 100), out } : null;
+}
+function meters() {
+  const done = STEPS.filter(st => qa[st.k]).length, pct = Math.round(done / STEPS.length * 100);
+  document.getElementById('qpct').textContent = pct + '%'; document.getElementById('qbar').style.width = pct + '%';
+  const f = fitNow(), fb = document.getElementById('qfitbar'), fl = document.getElementById('qfitlbl');
+  document.getElementById('qfit').textContent = f ? f.pct + '%' : '–'; fb.style.width = (f ? f.pct : 0) + '%';
+  const cls = !f ? '' : f.pct >= 78 ? 'hi' : f.pct >= 50 ? 'mid' : 'lo';
+  fb.className = cls;
+  fl.textContent = !f ? 'Updates as you answer' : f.out ? 'The summer stay is required' : cls === 'hi' ? 'Strong fit so far' : cls === 'mid' ? 'Good fit so far' : 'Below our usual profile';
+  document.getElementById('qcount').textContent = qi >= 0 && qi < STEPS.length ? `Question ${qi + 1} of ${STEPS.length}` : '';
+  qback.hidden = qi <= 0 || qi >= STEPS.length;
+}
+function render(dir = 1) {
+  const st = STEPS[qi];
+  qcard.classList.remove('in'); qcard.style.setProperty('--dx', dir * 24 + 'px');
+  qcard.innerHTML = st.input
+    ? `<h3>${st.q}</h3><form class="qinput"><input name="v" placeholder="${st.input}" autocomplete="${st.ac}" value="${esc(qa[st.k] || '')}" required><button class="btn btn-gold">${qi === STEPS.length - 1 ? 'Send my application' : 'Next →'}</button></form>`
+    : `<h3>${st.q}</h3><div class="qopts">${st.o.map(([l]) => `<button type="button" class="${qa[st.k] === l ? 'on' : ''}">${esc(l)}</button>`).join('')}</div>`;
+  requestAnimationFrame(() => qcard.classList.add('in'));
+  if (st.input) {
+    const f = qcard.querySelector('form'), inp = f.v; setTimeout(() => inp.focus({ preventScroll: true }), 50);
+    f.onsubmit = e => { e.preventDefault(); const v = inp.value.trim(); if (!v) return inp.focus(); qa[st.k] = v; next(); };
+  } else {
+    qcard.querySelectorAll('.qopts button').forEach(b => b.onclick = () => {
+      qa[st.k] = b.textContent; b.classList.add('on'); meters(); setTimeout(next, 260);
+    });
+  }
+  meters();
+}
+function next() { qi++; qi < STEPS.length ? render(1) : finish(); }
+qback.onclick = () => { if (qi > 0) { qi--; render(-1); } };
+function startQuiz() {
+  if (qi >= 0) return; qi = 0; render(1);
+}
+function finish() {
+  const fit = Object.fromEntries(Leads.QUESTIONS.map(q => [q.k, qa[q.k]]));
+  const r = Leads.addScreened({ name: qa.name, contact: qa.contact, country: qa.country, intent: qa.intent, fit, source: 'Website application' });
+  document.getElementById('quiz').hidden = true;
+  document.querySelectorAll('.tname').forEach(e => e.textContent = qa.name.split(' ')[0]);
+  const pct = Math.round(r.score / r.max * 100);
+  document.getElementById('tscore').innerHTML = r.verdict === 'strong'
+    ? `Fit score <b>${pct}%</b> · Strong fit. Your application goes to our team as a priority.`
+    : `Fit score <b>${pct}%</b>. Our team reviews your application personally.`;
   document.getElementById(r.verdict === 'out' ? 'notfit' : 'thanks').hidden = false;
-};
+}
+// intro screen; every "Start my application" link opens the first question
+qcard.innerHTML = `<h3>Ten quick questions.</h3><p class="qintro">Tap your answers. Your fit score updates as you go, and you can go back at any time.</p><button type="button" class="btn btn-gold" id="qstart">Start the questionnaire</button>`;
+qcard.classList.add('in'); document.getElementById('qstart').onclick = startQuiz; meters();
+document.querySelectorAll('a[href="#interest"]').forEach(a => a.addEventListener('click', () => setTimeout(startQuiz, 450)));
 document.querySelectorAll('#thanks .chip').forEach(b => b.onclick = () => {
   document.querySelectorAll('#thanks .chip').forEach(x => x.classList.remove('on'));
   b.classList.add('on');
@@ -71,7 +132,7 @@ const ANSWERS = {
   sell: "Ariva is a community hub where leaders come to reset their energy, habits, circle and mindset.\n\nYou buy a fully furnished residence from 68 to 180 sqm in Makunduchi, Zanzibar: equipped kitchen, spacious bathroom, living area with bedroom, private balcony. You own it. You use it privately, you can place it in the rental pool from October to June, and every owner comes together each summer, July to September.\n\nIt's a residence purchase, not a membership.",
   summer: "Because that's when the circle is together. Every owner commits to it.\n\nYour children arrive and their friends are already there. Your evenings are already full. It's a term of purchase, and it's exactly what makes Ariva worth more than the square metres.",
   deposit: "To reserve your position and confirm you're a serious buyer. It's fully refundable if you decide not to proceed.\n\nThere is a limited number of residences and we protect our existing owners, so only committed families move to the final stage.",
-  price: "Pricing depends on the residence size, floor and view. Our Residence Advisor sends you the full price list once your interest is submitted.\n\nWould you like to submit your interest first?",
+  price: "Pricing depends on the residence size, floor and view. Our Residence Advisor sends you the full price list once your application is in.\n\nWould you like to start your application?",
   foreign: "Yes, through the correct legal structure. Most international owners hold a long leasehold or a derivative right of occupancy, often arranged through the Zanzibar investment framework.\n\nWould you like to speak with our Sales Director about this?",
   rental: "From October to June your residence can join the rental pool. We rent it and run it for you. Your Residence Advisor shares the full rental pool terms."
 };
@@ -85,14 +146,14 @@ const MATCH = [
 ];
 
 async function welcome() {
-  await bot("Welcome to Ariva Living, Makunduchi, Zanzibar.\n\nWe're a private residence community for C-level executives, business owners, investors and their families. Owners spend every summer, July to September, together, and children grow up inside a circle that shapes their future.\n\nThere's a clear path to join. Would you like me to walk you through the five steps?", 900);
-  buttons([['Yes, show me', showPath], ['I have a question first', questions, 1]]);
+  await bot("Welcome to Ariva Living. Owner applications are open for our 100 residences in Makunduchi, Zanzibar.\n\nThe application takes two minutes, and our team replies within 48 hours. Shall we start?", 800);
+  buttons([['Start my application', step1], ['I have a question first', questions, 1], ['How does it work?', showPath, 1]]);
 }
 async function showPath() {
   await bot("Here's the path. It's the same for everyone, and it's designed to protect the families already inside.");
-  await bot("**Step 1 · Submit your interest**\nA short form. Two minutes.\n\n**Step 2 · Fit review**\nWe review every submission personally. Response within 48 hours.\n\n**Step 3 · Family Concierge profiling**\nA conversation about your family, your goals, and what you bring to other Ariva families.\n\n**Step 4 · $5,000 refundable deposit + choice of residence**\nReserves your position in the owner intake.\n\n**Step 5 · Sign the SPA and pay 20%**\nYou're an owner.", 1600);
+  await bot("**Step 1 · Apply**\nTen short questions. Two minutes.\n\n**Step 2 · Fit review**\nWe review every submission personally. Response within 48 hours.\n\n**Step 3 · Family Concierge profiling**\nA conversation about your family, your goals, and what you bring to other Ariva families.\n\n**Step 4 · $5,000 refundable deposit + choice of residence**\nReserves your position in the owner intake.\n\n**Step 5 · Sign the SPA and pay 20%**\nYou're an owner.", 1600);
   await bot('Would you like to begin with Step 1?', 500);
-  buttons([['Start Step 1', step1], ['Ask a question', questions, 1], ['Talk to a human', human, 1]]);
+  buttons([['Start my application', step1], ['Ask a question', questions, 1], ['Talk to a human', human, 1]]);
 }
 async function questions() {
   await bot('Of course. What would you like to know?', 500);
@@ -107,8 +168,8 @@ async function questions() {
 }
 async function answer(key) {
   await bot(ANSWERS[key]);
-  const next = key === 'foreign' ? [['Yes, the Sales Director', human], ['Start Step 1', step1, 1], ['Another question', questions, 1]]
-    : [['Start Step 1', step1], ['Another question', questions, 1], ['Talk to a human', human, 1]];
+  const next = key === 'foreign' ? [['Yes, the Sales Director', human], ['Start my application', step1, 1], ['Another question', questions, 1]]
+    : [['Start my application', step1], ['Another question', questions, 1], ['Talk to a human', human, 1]];
   buttons(next);
 }
 async function other() {
@@ -117,7 +178,7 @@ async function other() {
     const hit = MATCH.find(([re]) => re.test(q));
     if (hit) return answer(hit[1]);
     await bot("Good question. I'd rather a Residence Advisor answers that personally, so you get it exactly right. They reply on WhatsApp within minutes.");
-    buttons([['Talk to a human', human], ['Start Step 1', step1, 1], ['Another question', questions, 1]]);
+    buttons([['Talk to a human', human], ['Start my application', step1, 1], ['Another question', questions, 1]]);
   });
 }
 async function human() {
@@ -128,7 +189,7 @@ async function human() {
 /* Step 1 inside the chat: his four questions, then the fit screening */
 async function step1(skipIntro) {
   answers = {};
-  if (skipIntro !== true) await bot("**Step 1: Submit your interest**\nA few short questions. Ready?", 600);
+  if (skipIntro !== true) await bot("**Your application**\nTen short questions, two minutes. Ready?", 600);
   await bot('Your full name?', 400);
   ask('Full name', async v => {
     answers.name = v;
@@ -147,7 +208,7 @@ async function step1(skipIntro) {
 }
 async function screening() {
   answers.fit = {};
-  await bot(`Thank you, ${answers.name.split(' ')[0]}. Ariva is selective, so before your interest goes to our team I'll ask ${Leads.QUESTIONS.length} questions about fit. Just tap your answer.`, 700);
+  await bot(`Thank you, ${answers.name.split(' ')[0]}. Ariva is selective, so before your application goes to our team I'll ask ${Leads.QUESTIONS.length} questions about fit. Just tap your answer.`, 700);
   for (const q of Leads.QUESTIONS) {
     await bot(q.q, 500);
     await new Promise(done => buttons(q.o.map(([label]) => [label, () => { answers.fit[q.k] = label; done(); }])));
@@ -159,7 +220,7 @@ async function submitted() {
   const r = Leads.addScreened({ ...answers, source: 'Chatbot' });
   leadId = r.lead.id;
   if (r.verdict === 'out') return screenedOut(first);
-  await bot(`Thank you, ${first}. Your interest is submitted. ✓\n\n` + (r.verdict === 'strong'
+  await bot(`Thank you, ${first}. Your application is in. ✓\n\n` + (r.verdict === 'strong'
     ? "Your answers match what Ariva families share, so your profile goes to our team as a priority. Expect to hear from us within 48 hours."
     : "Our team reviews your profile personally within 48 hours.") +
     "\n\nIf you're a fit, your Family Concierge reaches out for Step 3, the profiling conversation. After that, Step 4 (deposit) and Step 5 (SPA) are arranged.");
@@ -230,3 +291,7 @@ function openChat(mode) {
 }
 document.querySelectorAll('[data-open-chat]').forEach(b => b.onclick = () => openChat(b.dataset.openChat));
 document.getElementById('chatClose').onclick = () => { chat.hidden = true; document.body.classList.remove('chat-open'); };
+
+/* hide the sticky bar while the application is on screen */
+const sticky = document.querySelector('.sticky');
+new IntersectionObserver(es => es.forEach(e => sticky.classList.toggle('off', e.isIntersecting)), { threshold: .15 }).observe(document.getElementById('interest'));

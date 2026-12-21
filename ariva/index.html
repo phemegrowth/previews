@@ -8,174 +8,70 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
 <header class="nav">
   <a class="brand" href="#top">ARIVA <span>LIVING</span></a>
   <nav>
-    <a href="#circle">The Circle</a>
-    <a href="#residences">Residences</a>
-    <a href="#path">The Path</a>
+    <a href="#interest">Application</a>
+    <a href="#path">The process</a>
+    <a href="#circle">The life</a>
   </nav>
-  <a class="btn btn-small" href="#interest">Submit your interest</a>
+  <a class="btn btn-small" href="#interest">Apply now</a>
 </header>
 
 <main id="top">
 
-<!-- HERO -->
+<!-- HERO: slideshow of the renders -->
 <section class="hero">
+  <div class="slides" id="slides">
+    <img src="img/hero/r1.jpg" alt="Ariva Living towers and pool" class="on">
+    <img src="img/hero/r2.jpg" alt="Ariva Living entrance" loading="lazy">
+    <img src="img/hero/r3.jpg" alt="Pool and gardens" loading="lazy">
+    <img src="img/hero/r4.jpg" alt="Lobby lounge" loading="lazy">
+    <img src="img/hero/r5.jpg" alt="Restaurant" loading="lazy">
+    <img src="img/hero/r6.jpg" alt="Living room with sea view" loading="lazy">
+    <img src="img/hero/r7.jpg" alt="Gardens and padel court" loading="lazy">
+    <img src="img/hero/r8.jpg" alt="Lobby" loading="lazy">
+    <img src="img/hero/r9.jpg" alt="Residents' lounge" loading="lazy">
+  </div>
   <div class="hero-text">
-    <p class="eyebrow">Makunduchi · Zanzibar</p>
-    <h1>Only 100 residences.<br><em>Entry is by invitation.</em></h1>
-    <p class="lead">A private residence community for C-level executives, business owners, investors, and the families who rise with them. Every summer, the circle comes together.</p>
+    <p class="eyebrow">Zanzibar · Owner applications open</p>
+    <h1>100 residences.<br><em>Apply to see if your family qualifies.</em></h1>
+    <p class="lead">Ariva is sold by application only. Ten short questions, two minutes. You hear from us within 48 hours.</p>
     <div class="hero-cta">
-      <a class="btn" href="#interest">Submit your interest</a>
-      <a class="link" href="#path">See the five steps →</a>
+      <a class="btn btn-gold" href="#interest">Start my application</a>
+      <button class="btn btn-line" data-open-chat>Apply in the chat</button>
     </div>
     <ul class="facts">
       <li><strong>100</strong><span>residences</span></li>
-      <li><strong>68–180</strong><span>sqm, fully furnished</span></li>
+      <li><strong>68–180</strong><span>sqm, furnished</span></li>
       <li><strong>Jul–Sep</strong><span>the summer circle</span></li>
     </ul>
   </div>
-  <div class="hero-film">
-    <video id="film" src="img/intro.mp4" poster="img/poster.jpg" autoplay muted loop playsinline></video>
-    <button class="sound" id="sound" aria-label="Turn sound on">Sound on</button>
-  </div>
-</section>
-
-<!-- WHAT ARIVA IS -->
-<section class="circle" id="circle">
-  <p class="eyebrow center">What Ariva is</p>
-  <h2 class="center">Not a unit. Not a membership.<br><em>A place in the circle, with a residence as the entry ticket.</em></h2>
-  <div class="pillars">
-    <article>
-      <img src="img/10-family.jpg" alt="Mother and child walking through the Ariva gardens" loading="lazy">
-      <h3>The summer circle</h3>
-      <p>Owners spend July to September together. Your children arrive and their friends are already there. Your evenings are already full.</p>
-    </article>
-    <article>
-      <img src="img/12-living-sunset.jpg" alt="Furnished living room at sunset" loading="lazy">
-      <h3>A residence you own</h3>
-      <p>Fully furnished, from 68 to 180 sqm: equipped kitchen, spacious bathroom, living area, private balcony. A purchase, never a membership.</p>
-    </article>
-    <article>
-      <img src="img/05-pool.jpg" alt="Pool at Ariva Living" loading="lazy">
-      <h3>It earns while you're away</h3>
-      <p>From October to June your residence can join the rental pool. We run it for you.</p>
-    </article>
-  </div>
-</section>
-
-<!-- RESIDENCES / LIFE -->
-<section class="life" id="residences">
-  <div class="life-grid">
-    <figure><img src="img/06-padel.jpg" alt="Padel court" loading="lazy"><figcaption>Padel in the morning</figcaption></figure>
-    <figure><img src="img/07-yoga.jpg" alt="Yoga studio" loading="lazy"><figcaption>Yoga, to reset</figcaption></figure>
-    <figure><img src="img/08-cafe.jpg" alt="Café and bakery" loading="lazy"><figcaption>The bakery downstairs</figcaption></figure>
-    <figure><img src="img/09-dinner.jpg" alt="Dinner at the restaurant" loading="lazy"><figcaption>Dinner at sunset</figcaption></figure>
-    <figure><img src="img/11-bedroom.jpg" alt="Bedroom" loading="lazy"><figcaption>Fully furnished</figcaption></figure>
-    <figure><img src="img/13-night.jpg" alt="Ariva Living at night" loading="lazy"><figcaption>Only 100</figcaption></figure>
-  </div>
-</section>
-
-<!-- THE PATH -->
-<section class="path" id="path">
-  <p class="eyebrow center">The path to Ariva</p>
-  <h2 class="center">Five steps to join the Ariva Circle</h2>
-  <p class="center sub">We are not for everyone. Here is how you join us.</p>
-
-  <ol class="steps">
-    <li class="step">
-      <div class="num">01</div>
-      <div class="body">
-        <h3>Submit your interest</h3>
-        <p>You understand what Ariva is: a hub where leaders reset their energy, habits and mindset, and where children grow up inside a circle of peers who will one day open doors for each other. If that resonates, tell us. One form. Two minutes.</p>
-        <a class="btn btn-ghost" href="#interest">Submit your interest</a>
-      </div>
-    </li>
-    <li class="step">
-      <div class="num">02</div>
-      <div class="body">
-        <h3>Fit review</h3>
-        <p>Our team personally reviews every submission. We look at one thing: will you add to this circle, and will this circle add to you?</p>
-        <ul class="ticks">
-          <li>Professional profile and standing</li>
-          <li>Family alignment with community values</li>
-          <li>Readiness to commit to the Ariva summer covenant</li>
-        </ul>
-        <p class="note">Most applicants hear back within 48 hours.</p>
-      </div>
-    </li>
-    <li class="step">
-      <div class="num">03</div>
-      <div class="body">
-        <h3>Family Concierge profiling</h3>
-        <p>If you pass the fit review, your personal Family Concierge calls you. This is not a sales call. It is a mutual discovery.</p>
-        <ul class="ticks">
-          <li>Your family: who you are, who your children are</li>
-          <li>Your goals: what you want from Zanzibar and from this community</li>
-          <li>Your value: what you bring to other Ariva families</li>
-        </ul>
-        <p class="note">We are building a circle, not a crowd.</p>
-      </div>
-    </li>
-    <li class="step">
-      <div class="num">04</div>
-      <div class="body">
-        <h3>Refundable deposit and your residence</h3>
-        <p>Once your profile is confirmed, you qualify with a <strong>$5,000 refundable deposit</strong> and choose your residence.</p>
-        <ul class="ticks">
-          <li>Reserves your position in the current owner intake</li>
-          <li>Confirms you are a serious buyer</li>
-          <li>Fully refundable if you decide not to proceed</li>
-        </ul>
-      </div>
-    </li>
-    <li class="step">
-      <div class="num">05</div>
-      <div class="body">
-        <h3>Sign the SPA and pay 20%</h3>
-        <p>You sign the Sales &amp; Purchase Agreement and make your first payment of 20%. Welcome to Ariva.</p>
-        <ul class="ticks">
-          <li>Your residence is secured, fully furnished</li>
-          <li>Your place in the summer circle is locked</li>
-          <li>Your rental pool option is activated</li>
-          <li>Your Family Concierge begins planning your first summer</li>
-        </ul>
-      </div>
-    </li>
-  </ol>
+  <div class="dots" id="dots"></div>
 </section>
 
 <!-- STEP 1 FORM -->
 <section class="interest" id="interest">
   <div class="interest-img"><img src="img/02-entrance.jpg" alt="Ariva Living entrance" loading="lazy"></div>
   <div class="interest-form">
-    <p class="eyebrow">Step 1</p>
-    <h2>Submit your interest</h2>
-    <p class="sub">Ariva is selective. Your answers go to our fit review, and we reply within 48 hours.</p>
-    <form id="form" novalidate>
-      <label>Full name<input name="name" required autocomplete="name"></label>
-      <label>Email or WhatsApp<input name="contact" required></label>
-      <label>Country of residence<input name="country" required autocomplete="country-name"></label>
-      <fieldset>
-        <legend>You are enquiring for</legend>
-        <div class="choices">
-          <label><input type="radio" name="intent" value="Family" required> My family</label>
-          <label><input type="radio" name="intent" value="Investment"> Investment</label>
-          <label><input type="radio" name="intent" value="Both"> Both</label>
-        </div>
-      </fieldset>
-      <p class="fit-intro">About fit</p>
-      <div id="fitq" class="fitq"></div>
-      <p class="err" id="err" hidden>Please answer every question.</p>
-      <button class="btn" type="submit">Submit my interest</button>
-    </form>
+    <p class="eyebrow">Your application · 2 minutes</p>
+    <h2>See if your family <em>qualifies.</em></h2>
+    <p class="sub">We review every application personally and reply within 48 hours. If it isn't the right fit, we tell you honestly.</p>
+    <div class="quiz" id="quiz">
+      <div class="qmeta">
+        <div class="meter"><span>Completed</span><b id="qpct">0%</b><i><em id="qbar"></em></i></div>
+        <div class="meter fit"><span>Your fit</span><b id="qfit">–</b><i><em id="qfitbar"></em></i><small id="qfitlbl">Updates as you answer</small></div>
+      </div>
+      <div class="qcard" id="qcard"></div>
+      <div class="qnav"><button id="qback" type="button" hidden>← Back</button><span id="qcount"></span></div>
+    </div>
     <div class="thanks" id="thanks" hidden>
-      <h3>Thank you, <span class="tname"></span>. Your interest is submitted.</h3>
+      <h3>Thank you, <span class="tname"></span>. Your application is in.</h3>
+      <p class="score" id="tscore"></p>
       <ul class="ticks">
         <li>Our team reviews your profile within 48 hours</li>
         <li>If you're a fit, your Family Concierge reaches out for Step 3</li>
@@ -197,19 +93,75 @@
   </div>
 </section>
 
+<!-- THE PATH -->
+<section class="path" id="path">
+  <p class="eyebrow center">After you apply</p>
+  <h2 class="center">Only 100 residences.<br><em>Each one goes to a family we have met.</em></h2>
+  <p class="center sub">We say no to most applications. That is what protects the families inside, including yours.</p>
+  <ol class="steps">
+    <li class="step"><div class="num">01</div><h3>Apply</h3><p>Two minutes. A few questions about you and your family.</p></li>
+    <li class="step"><div class="num">02</div><h3>Fit review</h3><p>We review every application personally. Answer within 48 hours.</p></li>
+    <li class="step"><div class="num">03</div><h3>Meet your concierge</h3><p>A short call about your family, your goals and what you bring.</p></li>
+    <li class="step"><div class="num">04</div><h3>Reserve</h3><p>$5,000 refundable deposit. Choose your residence.</p></li>
+    <li class="step"><div class="num">05</div><h3>Own</h3><p>Sign the SPA and pay 20%. Your first summer is planned.</p></li>
+  </ol>
+  <div class="cta-row"><a class="btn" href="#interest">Start my application</a><button class="btn btn-ghost" data-open-chat>Apply in the chat</button></div>
+</section>
+
+<!-- WHAT ARIVA IS -->
+<section class="circle" id="circle">
+  <p class="eyebrow center">What you are applying for</p>
+  <h2 class="center">Hotels are full of strangers. Holiday homes sit empty.<br><em>Ariva is neither.</em></h2>
+  <div class="pillars">
+    <article>
+      <img src="img/10-family.jpg" alt="Mother and child in the Ariva gardens" loading="lazy">
+      <h3>The right people around your children</h3>
+      <p>Every family is reviewed before it joins. When your children arrive, their friends are already there.</p>
+    </article>
+    <article>
+      <img src="img/12-living-sunset.jpg" alt="Furnished living room at sunset" loading="lazy">
+      <h3>Nothing to manage, nothing to pay for</h3>
+      <p>Padel, pool, yoga, restaurants, the bakery. You enjoy it and you walk out. Nobody hands you a bill.</p>
+    </article>
+    <article>
+      <img src="img/05-pool.jpg" alt="Pool at Ariva Living" loading="lazy">
+      <h3>It pays you back</h3>
+      <p>A furnished residence you own, 68 to 180 sqm. October to June we rent it for you.</p>
+    </article>
+  </div>
+  <div class="cta-row"><a class="btn" href="#interest">Start my application</a></div>
+</section>
+
+<!-- FILM -->
+<section class="film" id="residences">
+  <div class="film-frame">
+    <video id="film" src="img/intro.mp4" poster="img/poster.jpg" muted loop playsinline preload="none"></video>
+    <button class="sound" id="sound" aria-label="Turn sound on">Sound on</button>
+  </div>
+  <div class="film-text">
+    <p class="eyebrow">One minute inside Ariva</p>
+    <h2>This is the summer <em>your family is missing.</em></h2>
+    <p>Padel in the morning. Breakfast at the bakery. The children out with their friends until dinner. Then the whole circle at one table.</p>
+    <div class="hero-cta">
+      <a class="btn btn-gold" href="#interest">Apply for my family</a>
+      <button class="btn btn-line" data-open-chat>Ask a question</button>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="foot">
-  <p><strong>Important:</strong> Ariva Living is a residence purchase, not a membership. Ownership includes a covenant requiring owner presence each July, August and September. This is what keeps our community together. Independent legal counsel is available to every buyer.</p>
+  <h2>Owner applications are open.<br><em>Two minutes to see if your family qualifies.</em></h2>
   <div class="foot-cta">
+    <a class="btn" href="#interest">Start my application</a>
     <button class="btn btn-ghost" data-open-chat="advisor">Speak to a Residence Advisor</button>
-    <button class="btn" data-open-chat>Chat with our Concierge</button>
   </div>
   <p class="small">Ariva Living · Makunduchi, Zanzibar</p>
 </footer>
 
 <!-- sticky bar -->
-<button class="sticky" data-open-chat>Need help? <strong>Chat with our Family Concierge →</strong></button>
+<a class="sticky" href="#interest">Owner applications open · <strong>Apply in 2 minutes →</strong></a>
 
 <!-- CHAT -->
 <aside class="chat" id="chat" hidden aria-label="Family Concierge chat">
@@ -225,7 +177,7 @@
   </form>
 </aside>
 
-<script src="leads.js?v=2"></script>
-<script src="site.js?v=2"></script>
+<script src="leads.js?v=3"></script>
+<script src="site.js?v=3"></script>
 </body>
 </html>
