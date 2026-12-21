@@ -1,7 +1,7 @@
 :root{
   --ivory:#f6f1e7; --sand:#ece3d2; --ink:#1e1b17; --mute:#6b6358;
   --gold:#a8834f; --gold-d:#8a6a3c; --sage:#6f7d68; --line:#d9cdb8;
-  --serif:"Cormorant Garamond",Georgia,serif; --sans:"Jost",system-ui,sans-serif;
+  --serif:"Bodoni Moda",Didot,Georgia,serif; --sans:"Albert Sans",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -11,10 +11,10 @@ body{background:var(--ivory);color:var(--ink);font:300 17px/1.65 var(--sans);-we
 img,video{display:block;max-width:100%}
 a{color:inherit;text-decoration:none}
 h1,h2,h3,.facts strong,.num,.brand{font-variant-numeric:lining-nums}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.12;letter-spacing:.005em}
-h1{font-size:clamp(40px,5.4vw,72px)}
-h2{font-size:clamp(32px,3.8vw,50px)}
-h3{font-size:26px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.14;letter-spacing:-.005em}
+h1{font-size:clamp(34px,4.5vw,62px)}
+h2{font-size:clamp(27px,3.1vw,42px)}
+h3{font-size:22px}
 em{font-style:italic;color:var(--gold-d)}
 .center{text-align:center}
 .eyebrow{font:500 12px/1 var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
@@ -49,7 +49,7 @@ em{font-style:italic;color:var(--gold-d)}
 .btn-line{background:transparent;border:1px solid rgba(255,255,255,.7);color:#fff}
 .btn-line:hover{background:#fff;color:var(--ink);border-color:#fff}
 .facts{list-style:none;display:flex;gap:40px;margin-top:44px;padding-top:24px;border-top:1px solid rgba(255,255,255,.25)}
-.facts strong{display:block;font:500 30px/1 var(--serif)}
+.facts strong{display:block;font:400 26px/1 var(--serif)}
 .facts span{font-size:13px;color:rgba(255,255,255,.7);letter-spacing:.04em}
 .dots{position:absolute;z-index:1;right:clamp(20px,6vw,96px);bottom:clamp(56px,7vw,100px);display:flex;gap:8px}
 .dots button{width:26px;height:2px;border:0;background:rgba(255,255,255,.35);cursor:pointer;padding:0}
@@ -79,7 +79,7 @@ em{font-style:italic;color:var(--gold-d)}
 .step:nth-child(2){transition-delay:.08s}.step:nth-child(3){transition-delay:.16s}.step:nth-child(4){transition-delay:.24s}.step:nth-child(5){transition-delay:.32s}
 .step.in{opacity:1;transform:none}
 .num{font:500 30px/1 var(--serif);color:var(--gold-d);margin-bottom:14px}
-.step h3{font-size:27px;margin-bottom:8px}
+.step h3{font-size:22px;margin-bottom:8px}
 .step p{color:var(--mute);font-size:16px}
 .ticks{list-style:none;margin:16px 0}
 .ticks li{position:relative;padding-left:26px;margin:6px 0}
@@ -103,7 +103,7 @@ legend{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#cfc3a
 .interest .btn{background:var(--gold);border-color:var(--gold);justify-self:start}
 .interest .btn:hover{background:var(--ivory);color:var(--ink);border-color:var(--ivory)}
 .err{color:#e7a48a;font-size:14px}
-.fit-intro{font:500 26px/1.1 var(--serif,'Cormorant Garamond',serif);color:#e2c79b;border-top:1px solid #3a352e;padding-top:22px;margin-top:6px;font-variant-numeric:lining-nums}
+.fit-intro{font:500 26px/1.1 var(--serif);color:#e2c79b;border-top:1px solid #3a352e;padding-top:22px;margin-top:6px;font-variant-numeric:lining-nums}
 .fitq{display:grid;gap:22px}
 .fitq legend{text-transform:none;letter-spacing:.01em;font-size:15px;color:var(--ivory);line-height:1.45}
 .fitq .choices label{padding:8px 13px;font-size:13px}
@@ -116,7 +116,7 @@ legend{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#cfc3a
 .quiz{margin-top:34px;max-width:600px}
 .qmeta{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:30px}
 .meter span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#b9ad9a}
-.meter b{display:block;font:500 40px/1.1 var(--serif);color:#fff;font-variant-numeric:lining-nums;margin:4px 0 8px}
+.meter b{display:block;font:400 34px/1.1 var(--serif);color:#fff;font-variant-numeric:lining-nums;margin:4px 0 8px}
 .meter i{display:block;height:3px;background:#3a352e;overflow:hidden}
 .meter i em{display:block;height:100%;width:0;background:linear-gradient(90deg,#8a6a3c,#e9d3a6);transition:width .5s ease}
 .meter.fit b{color:#e2c79b}
@@ -124,7 +124,7 @@ legend{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#cfc3a
 .meter small{display:block;margin-top:8px;font-size:13px;color:#b9ad9a}
 .qcard{min-height:280px;border-top:1px solid #3a352e;padding-top:28px;opacity:0;transform:translateX(var(--dx,24px));transition:opacity .35s ease,transform .35s ease}
 .qcard.in{opacity:1;transform:none}
-.qcard h3{font-size:clamp(26px,2.4vw,34px);margin-bottom:22px;color:#fff}
+.qcard h3{font-size:clamp(22px,2vw,28px);line-height:1.3;margin-bottom:22px;color:#fff}
 .qintro{color:#cfc3ae;margin-bottom:26px}
 .qopts{display:grid;gap:10px}
 .qopts button{text-align:left;background:transparent;border:1px solid #5c554b;color:var(--ivory);padding:16px 20px;font:300 17px/1.3 var(--sans);cursor:pointer;transition:border-color .2s,background .2s}
@@ -201,3 +201,28 @@ body.chat-open .sticky,.sticky.off{display:none}
   .sticky{font-size:13px;padding:13px 18px}
 }
 @media (prefers-reduced-motion:reduce){.step{opacity:1;transform:none}}
+
+/* application: full-width section, the form on its own card */
+.interest{display:block;position:relative;padding:clamp(56px,8vw,110px) clamp(14px,4vw,40px);background:linear-gradient(rgba(20,17,13,.8),rgba(20,17,13,.8)),url(img/hero/r3.jpg) center/cover}
+.interest-form.card{max-width:760px;margin:0 auto;background:#fbf8f2;color:var(--ink);padding:clamp(28px,5vw,60px);box-shadow:0 40px 90px -30px rgba(0,0,0,.65);text-align:left}
+.card h2{color:var(--ink)}
+.card .sub{color:var(--mute)}
+.card .meter span,.card .meter small{color:var(--mute)}
+.card .meter b{color:var(--ink)}
+.card .meter.fit b{color:var(--gold-d)}
+.card .meter i{background:#e8dfcf}
+.card .qcard{border-top:1px solid var(--line)}
+.card .qcard h3{color:var(--ink)}
+.card .qintro{color:var(--mute)}
+.card .qopts button{border:1px solid var(--line);color:var(--ink);background:#fff}
+.card .qopts button:hover{border-color:var(--gold)}
+.card .qopts button.on{border-color:var(--gold);background:rgba(168,131,79,.14)}
+.card .qinput input{color:var(--ink);border-bottom-color:var(--line)}
+.card .qinput input:focus{border-color:var(--gold)}
+.card .qnav{color:#9a9184}
+.card .qnav button{color:var(--mute)}
+.card .thanks p{color:var(--mute)}
+.card .chip{color:var(--ink);border-color:var(--line)}
+.card .score{color:var(--gold-d)}
+.card .score b{color:var(--ink)}
+@media (max-width:860px){.interest{padding:40px 10px}.interest-form.card{padding:26px 20px}.qmeta{gap:16px}}

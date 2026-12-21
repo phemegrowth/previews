@@ -2,47 +2,46 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ariva · Owner intake board</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Albert+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--ivory:#f6f1e7;--sand:#ece3d2;--ink:#1e1b17;--mute:#6b6358;--gold:#a8834f;--gold-d:#8a6a3c;--line:#d9cdb8;--red:#b5523b;--green:#5f7a55}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-variant-numeric:lining-nums;background:var(--ivory);color:var(--ink);font:300 14px/1.5 "Jost",system-ui,sans-serif;min-height:100vh}
+body{font-variant-numeric:lining-nums;background:var(--ivory);color:var(--ink);font:300 14px/1.5 "Albert Sans",system-ui,sans-serif;min-height:100vh}
 header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 24px;background:var(--ink);color:var(--ivory)}
-.brand{font:500 19px/1 "Cormorant Garamond",serif;letter-spacing:.3em}
+.brand{font:500 19px/1 "Bodoni Moda",serif;letter-spacing:.3em}
 .brand span{color:#d7b47f}
-header small{display:block;font:300 12px/1.4 "Jost";letter-spacing:.04em;color:#b9ad9a;margin-top:4px}
+header small{display:block;font:300 12px/1.4 "Albert Sans";letter-spacing:.04em;color:#b9ad9a;margin-top:4px}
 header .tools{display:flex;gap:10px}
-header button,header a{background:none;border:1px solid #5c554b;color:var(--ivory);padding:8px 14px;font:400 12px "Jost";letter-spacing:.08em;cursor:pointer}
+header button,header a{background:none;border:1px solid #5c554b;color:var(--ivory);padding:8px 14px;font:400 12px "Albert Sans";letter-spacing:.08em;cursor:pointer}
 header button:hover,header a:hover{border-color:#d7b47f}
 .kpis{display:grid;grid-template-columns:repeat(7,1fr);gap:0;background:#fffdf8;border-bottom:1px solid var(--line)}
 .kpi{background:#fffdf8;padding:14px 18px;box-shadow:1px 0 var(--line),0 1px var(--line)}
 .kpi label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.kpi strong{display:block;font:500 28px/1.1 "Cormorant Garamond",serif;margin-top:4px}
+.kpi strong{display:block;font:500 28px/1.1 "Bodoni Moda",serif;margin-top:4px}
 .kpi span{font-size:12px;color:var(--mute)}
 .kpi .ok{color:var(--green)}.kpi .low{color:var(--red)}
 .board{display:grid;grid-template-columns:repeat(6,minmax(205px,1fr));gap:14px;padding:18px 24px 40px;overflow-x:auto}
 .col{background:var(--sand);display:flex;flex-direction:column;min-height:60vh}
-.col h2{font:500 19px/1.15 "Cormorant Garamond",serif;padding:14px 14px 2px}
+.col h2{font:500 19px/1.15 "Bodoni Moda",serif;padding:14px 14px 2px}
 .col .meta{font-size:12px;color:var(--mute);padding:0 14px 10px;border-bottom:1px solid var(--line)}
 .col.nurture{background:#e6e3dc}
 .cards{padding:10px;display:flex;flex-direction:column;gap:10px}
 .card{background:#fffdf8;border:1px solid var(--line);padding:12px;position:relative}
 .card.fresh{animation:pop .5s ease-out;border-color:var(--gold);box-shadow:0 0 0 2px rgba(168,131,79,.25)}
 @keyframes pop{from{opacity:0;transform:translateY(-6px)}}
-.card h3{font:500 17px/1.2 "Jost";display:flex;align-items:center;gap:7px}
+.card h3{font:500 17px/1.2 "Albert Sans";display:flex;align-items:center;gap:7px}
 .card .row{font-size:12.5px;color:var(--mute)}
 .tag{display:inline-block;font-size:11px;padding:2px 7px;border-radius:10px;background:var(--sand);color:var(--mute);margin-top:6px}
 .sla{font-size:12px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);display:flex;justify-content:space-between}
 .sla.late b{color:var(--red)}.sla b{font-weight:500;color:var(--green)}
 .acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.acts button{border:1px solid var(--gold);background:none;color:var(--gold-d);padding:5px 9px;font:400 12px "Jost";cursor:pointer}
+.acts button{border:1px solid var(--gold);background:none;color:var(--gold-d);padding:5px 9px;font:400 12px "Albert Sans";cursor:pointer}
 .acts button:hover{background:var(--gold);color:#fff}
 .acts button.alt{border-color:var(--line);color:var(--mute)}
 .acts button.alt:hover{background:var(--mute);border-color:var(--mute);color:#fff}
-.owner{color:var(--gold-d);font:600 13px "Jost";letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
+.owner{color:var(--gold-d);font:600 13px "Albert Sans";letter-spacing:.1em;text-transform:uppercase;margin-top:8px}
 .sample{position:absolute;top:10px;right:10px;font-size:10px;color:#a39a8c;letter-spacing:.08em;text-transform:uppercase}
 .toast{position:fixed;right:20px;bottom:20px;max-width:380px;background:var(--ink);color:var(--ivory);padding:14px 16px;font-size:13px;line-height:1.5;box-shadow:0 20px 40px -15px rgba(0,0,0,.5);transform:translateY(30px);opacity:0;pointer-events:none;transition:transform .35s,opacity .35s;z-index:9;white-space:pre-line}
 .toast.on{transform:none;opacity:1}

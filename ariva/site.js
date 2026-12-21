@@ -146,14 +146,26 @@ const MATCH = [
 ];
 
 async function welcome() {
-  await bot("Welcome to Ariva Living. Owner applications are open for our 100 residences in Makunduchi, Zanzibar.\n\nThe application takes two minutes, and our team replies within 48 hours. Shall we start?", 800);
-  buttons([['Start my application', step1], ['I have a question first', questions, 1], ['How does it work?', showPath, 1]]);
+  await bot("Welcome to Ariva Living. I can answer your questions about the residences, the summer circle, ownership and the process.\n\nWhat would you like to know?", 700);
+  buttons([
+    ['What does Ariva sell?', () => answer('sell')],
+    ['Why July to September?', () => answer('summer')],
+    ['What is the price range?', () => answer('price')],
+    ['Can foreigners own here?', () => answer('foreign')],
+    ['How does the process work?', showPath],
+    ['Something else', other, 1],
+  ]);
+}
+function goApply() {   // the application lives in the page form, never in the chat
+  chat.hidden = true; document.body.classList.remove('chat-open');
+  document.getElementById('interest').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(startQuiz, 500);
 }
 async function showPath() {
   await bot("Here's the path. It's the same for everyone, and it's designed to protect the families already inside.");
   await bot("**Step 1 · Apply**\nTen short questions. Two minutes.\n\n**Step 2 · Fit review**\nWe review every submission personally. Response within 48 hours.\n\n**Step 3 · Family Concierge profiling**\nA conversation about your family, your goals, and what you bring to other Ariva families.\n\n**Step 4 · $5,000 refundable deposit + choice of residence**\nReserves your position in the owner intake.\n\n**Step 5 · Sign the SPA and pay 20%**\nYou're an owner.", 1600);
-  await bot('Would you like to begin with Step 1?', 500);
-  buttons([['Start my application', step1], ['Ask a question', questions, 1], ['Talk to a human', human, 1]]);
+  await bot('Step 1 is the application on this page. Two minutes.', 500);
+  buttons([['Start my application', goApply], ['Ask a question', questions, 1], ['Talk to an advisor', human, 1]]);
 }
 async function questions() {
   await bot('Of course. What would you like to know?', 500);
@@ -168,8 +180,8 @@ async function questions() {
 }
 async function answer(key) {
   await bot(ANSWERS[key]);
-  const next = key === 'foreign' ? [['Yes, the Sales Director', human], ['Start my application', step1, 1], ['Another question', questions, 1]]
-    : [['Start my application', step1], ['Another question', questions, 1], ['Talk to a human', human, 1]];
+  const next = key === 'foreign' ? [['Yes, the Sales Director', human], ['Start my application', goApply, 1], ['Another question', questions, 1]]
+    : [['Start my application', goApply], ['Another question', questions, 1], ['Talk to an advisor', human, 1]];
   buttons(next);
 }
 async function other() {
@@ -178,12 +190,12 @@ async function other() {
     const hit = MATCH.find(([re]) => re.test(q));
     if (hit) return answer(hit[1]);
     await bot("Good question. I'd rather a Residence Advisor answers that personally, so you get it exactly right. They reply on WhatsApp within minutes.");
-    buttons([['Talk to a human', human], ['Start my application', step1, 1], ['Another question', questions, 1]]);
+    buttons([['Talk to an advisor', human], ['Start my application', goApply, 1], ['Another question', questions, 1]]);
   });
 }
 async function human() {
-  await bot("A Residence Advisor will contact you personally on WhatsApp. So they know who they're speaking to, I'll take your details first, with a few short questions about fit.");
-  step1(true);
+  await bot("A Residence Advisor will contact you personally on WhatsApp. They start from your application, so they already know your family when they call. It takes two minutes.");
+  buttons([['Start my application', goApply], ['Ask another question', questions, 1]]);
 }
 
 /* Step 1 inside the chat: his four questions, then the fit screening */
